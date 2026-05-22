@@ -1,0 +1,66 @@
+.content-input {
+    padding: 20px;
+}
+
+#resultado {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 600px;
+      margin: 20px auto;
+    }
+
+    #resultado img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    #resultado img:hover {
+      transform: scale(1.05);
+    }
+
+    #controles {
+      max-width: 600px;
+      margin: 10px auto;
+      text-align: center;
+    }
+
+    #controles button {
+      padding: 8px 15px;
+      margin: 0 10px;
+      font-size: 16px;
+    }
+
+    /* Estilos para el modal */
+    #modal {
+      display: none; /* oculto por defecto */
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+    }
+
+    #modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 0 15px #000;
+    }
+
+    #modal .cerrar {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 30px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }

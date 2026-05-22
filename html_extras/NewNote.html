@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Notas Académicas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #261C23;
+            --primary: #A66D03;
+            --primary-dark: #8C4E03;
+            --primary-darker: #592B02;
+            --accent: #8C5C51;
+            --light: #f8f4f0;
+            --paper: #fff9f5;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light);
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--dark-bg);
+        }
+        
+        .notes-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--paper);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(38, 28, 35, 0.08);
+            padding: 40px;
+            border: 1px solid rgba(140, 92, 81, 0.1);
+        }
+        
+        .notes-header {
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(140, 92, 81, 0.2);
+            padding-bottom: 20px;
+        }
+        
+        .notes-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--primary-darker);
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+        
+        .date-input {
+            font-size: 15px;
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .topic-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(140, 92, 81, 0.3);
+            border-radius: 5px;
+            font-size: 16px;
+            margin-bottom: 5px;
+            font-family: 'Montserrat', sans-serif;
+            background-color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+        
+        .topic-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(166, 109, 3, 0.2);
+        }
+        
+        .notes-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+        
+        .remember-section, .notes-section {
+            border: 1px solid rgba(140, 92, 81, 0.2);
+            border-radius: 6px;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(38, 28, 35, 0.03);
+        }
+        
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: var(--primary-dark);
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            border-bottom: 1px dashed rgba(140, 92, 81, 0.3);
+            padding-bottom: 8px;
+        }
+        
+        .remember-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .remember-item {
+            padding: 10px 0;
+            border-bottom: 1px dashed rgba(140, 92, 81, 0.1);
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .remember-item:last-child {
+            border-bottom: none;
+        }
+        
+        .notes-content {
+            width: 100%;
+            min-height: 200px;
+            border: none;
+            resize: vertical;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            padding: 5px;
+            color: var(--dark-bg);
+            background-color: transparent;
+        }
+        
+        .notes-content:focus {
+            outline: none;
+        }
+        
+        .summary-section {
+            margin-top: 25px;
+        }
+        
+        .summary-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+        
+        .summary-title::before {
+            content: "✎";
+            margin-right: 12px;
+            color: var(--primary);
+            font-size: 20px;
+        }
+        
+        .summary-content {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 1px solid rgba(140, 92, 81, 0.3);
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            resize: vertical;
+            background-color: white;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+        
+        .summary-content:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(166, 109, 3, 0.2);
+        }
+        
+        .percentage {
+            color: var(--primary);
+            font-weight: 500;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .notes-container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="notes-container">
+        <div class="notes-header">
+            <div class="notes-title">Notas Académicas</div>
+            <div class="date-input">Fecha: <span id="current-date">3 de septiembre de 2024</span></div>
+            <input type="text" class="topic-input" placeholder="Tema de la clase:" id="note-topic">
+        </div>
+        
+        <div class="notes-grid">
+            <div class="remember-section">
+                <div class="section-title">Recordatorios</div>
+                <ul class="remember-list"> 
+                    <li class="remember-item">Criterios</li>
+                    <li class="remember-item">Habilidades <span class="percentage">→ 50%</span></li>
+                    <li class="remember-item">Evaluación <span class="percentage">→ 30%</span></li>
+                    <li class="remember-item">Actitudes <span class="percentage">→ 20%</span></li>
+                    <li class="remember-item">0-10 min asistencia</li>
+                    <li class="remember-item">11-15 retardos • Lista</li>
+                    <li class="remember-item">16 falta • Lista</li>
+                </ul>
+            </div>
+            
+            <div class="notes-section">
+                <div class="section-title">Apuntes</div>
+                <textarea class="notes-content" placeholder="Escribe aquí tus notas de clase...
+Colección de datos relevantes...
+Conceptos clave a recordar...
+Ejemplos y aplicaciones prácticas..."></textarea>
+            </div>
+        </div>
+        
+        <div class="summary-section">
+            <div class="summary-title">Síntesis Final</div>
+            <textarea class="summary-content" placeholder="Resumen de los puntos más importantes..."></textarea>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            const today = new Date().toLocaleDateString('es-ES', options);
+            document.getElementById('current-date').textContent = today;
+        });
+    </script>
+</body>
+</html>

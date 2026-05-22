@@ -1,0 +1,95 @@
+# Nombre del Proyecto
+Gestor Académico Personal
+
+# Descripción General
+El sistema es una plataforma de gestión académica integral diseñada para que los estudiantes organicen sus cursos, unidades de estudio, notas, tareas y eventos. Permite un control granular sobre la información académica, desde la planificación en un calendario hasta la toma de apuntes estructurada.
+
+# Objetivo del Sistema
+Centralizar y optimizar la organización del aprendizaje del usuario, facilitando el seguimiento de progresos, la gestión de entregas y la administración de contenidos académicos de manera intuitiva y eficiente.
+
+# Tecnologías Utilizadas
+- Frontend: Angular (Framework de SPA).
+- Backend: PHP (Mencionado para la gestión de lógica y conexión a DB).
+- Base de Datos: MySQL (Motor relacional).
+- Lenguajes: TypeScript (Angular), SQL (DB), PHP (API).
+- Entorno: Node.js para el desarrollo del frontend y gestión de dependencias (npm).
+
+# Arquitectura del Proyecto
+El sistema sigue una arquitectura cliente-servidor clásica:
+- Frontend: Basado en componentes de Angular, utilizando servicios para la comunicación asíncrona mediante Observables.
+- Backend: Una API en PHP que interactúa con la base de datos MySQL.
+- Comunicación: Protocolo HTTP (REST) entre Angular y PHP.
+
+# Estructura de Carpetas Explicada
+- /node_modules: Dependencias del entorno de desarrollo y librerías de Angular.
+- /PRQ: Raíz del proyecto que contiene la documentación de requisitos (flujo_interfaces.txt, descripcion_interfaces.md).
+- src/app/components (Deducido): Contendrá LoginComponent, RegisterComponent, HomeComponent, etc.
+- src/app/services (Deducido): AuthService para la gestión de tokens y peticiones de usuario.
+- Estructura de rutas (app-routing.module.ts): Define la navegación entre las secciones principales.
+
+# Flujo General del Sistema
+1. El usuario accede a través de un Login/Registro.
+2. Tras la autenticación, aterriza en la Pantalla de Inicio (Dashboard).
+3. Desde allí, puede navegar a "Mis Cursos", "Calendario", "Tareas" o su "Perfil".
+4. Dentro de cada curso, el flujo se profundiza hacia Unidades y posteriormente Notas.
+
+# Funcionamiento del Frontend
+Angular gestiona el estado de la UI mediante Data Binding bidireccional en formularios (como en el registro y edición de tareas). Los componentes están segmentados por responsabilidad (ej. Detalles del Curso vs. Detalles de la Unidad).
+
+# Funcionamiento del Backend
+Basado en el script SQL proporcionado, el backend gestiona la persistencia de usuarios con roles ('admin', 'usuario') y estados de acceso ('autorizado', 'en_espera', 'denegado'), sugiriendo un sistema de aprobación manual para nuevos registros.
+
+# Base de Datos y Persistencia
+Tabla `usuarios`:
+- id, username, email, password, rol, acceso, fecha_registro.
+Se infiere la necesidad de tablas adicionales para: `cursos`, `unidades`, `notas`, `tareas` y `eventos_calendario`.
+
+# APIs y Servicios
+- AuthService: Servicio centralizado para login() y register(). Utiliza Observables de RxJS para manejar la respuesta del backend PHP.
+
+# Componentes Principales
+- LoginComponent / RegisterComponent: Puerta de entrada y validación.
+- MisCursosComponent: Listado y creación de materias.
+- CursoDetalleComponent: Gestión de unidades y eliminación de cursos.
+- CalendarioComponent: Visualización mensual/semanal de eventos.
+- TareasComponent: CRUD de pendientes con priorización.
+- Perfil/DatosEstudiante: Personalización de la cuenta y campos dinámicos.
+
+# Flujo de Navegación
+Login -> Registro -> Home -> Cursos -> Unidades -> Notas.
+Navegación lateral o superior para acceso rápido a Calendario y Tareas.
+
+# Autenticación y Seguridad
+- Sistema de Roles: Diferenciación entre administradores y usuarios estándar.
+- Estados de Acceso: El sistema permite bloquear usuarios o dejarlos en espera de aprobación.
+- Seguridad: Se planea el uso de passwords hasheados en la DB (VARCHAR 255).
+
+# Dependencias Importantes
+- Angular Core/Common/Router: Esenciales para la SPA.
+- RxJS: Para manejo de flujos de datos.
+- FontAwesome/Material Icons (Inferido por el uso de ✏️, 💾, 🗑️ en la descripción).
+
+# Configuración del Proyecto
+- Scripts de Travis CI detectados en node_modules indican un entorno preparado para integración continua.
+- Dependabot configurado para actualizaciones automáticas de seguridad en iconv-lite.
+
+# Funcionalidades Implementadas
+- Autenticación completa (especificada).
+- Gestión modular de contenidos (Cursos > Unidades > Notas).
+- Calendario interactivo con avisos de actividad (campana).
+- Sistema de notas estructurado (Conceptos clave, Desarrollo, Resumen).
+- Editor dinámico de datos de estudiante (Propiedad-Valor).
+
+# Observaciones Técnicas
+- El proyecto se encuentra en una fase de transición entre la definición de UI y la implementación total del backend.
+- El uso de estados como 'en_espera' sugiere un flujo de administración para el control de usuarios.
+- La toma de notas es particularmente detallada, fomentando el método de estudio estructurado.
+
+# Posibles Mejoras
+1. Implementación de Guards en Angular: Para proteger las rutas basadas en el estado 'autorizado'.
+2. Gestión de Estado Global: Uso de NgRx o Signals para evitar el prop-drilling en la jerarquía Curso > Unidad > Nota.
+3. Backend Refactor: Asegurar el uso de Prepared Statements en PHP para evitar inyección SQL en la tabla `usuarios`.
+4. Interfaz: Implementar un modo oscuro dado que es una herramienta de estudio.
+
+# Conclusión Técnica
+El proyecto presenta una estructura lógica sólida y muy bien orientada al usuario final. La separación de responsabilidades entre el detalle del curso y la unidad permite una escalabilidad limpia del contenido. La arquitectura es coherente con los estándares modernos de desarrollo web SPA.

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+
+        <!-- Css Styles -->
+        <link rel="stylesheet" href="assets/css/bootstrap.min.css" type="text/css">
+        <link rel="stylesheet" href="assets/css/font-awesome.min.css" type="text/css">
+        <link rel="stylesheet" href="assets/css/elegant-icons.css" type="text/css">
+        <link rel="stylesheet" href="assets/css/nice-select.css" type="text/css">
+        <link rel="stylesheet" href="assets/css/jquery-ui.min.css" type="text/css">
+        <link rel="stylesheet" href="assets/css/owl.carousel.min.css" type="text/css">
+        <link rel="stylesheet" href="assets/css/slicknav.min.css" type="text/css">
+        <link rel="stylesheet" href="assets/css/style.css" type="text/css">
+
+        <link rel="stylesheet" href="assets/css/estilos1.css">
+
+    </head>
+    <body>
+        <div id="controles">
+            <input id="txtConsulta" type="text" placeholder="What do yo u need?">
+            <button type="button" class="site-btn" onclick="buscar()">SEARCH</button>
+            <div>
+                <button onclick="paginaAnterior()" id="btnAnterior" disabled>Anterior</button>
+                <button onclick="paginaSiguiente()" id="btnSiguiente">Siguiente</button>
+            </div>
+        </div>
+
+        <div id="resultado"></div>
+        <div>
+            <span id="imgNombre"></span>
+        </div>
+
+        <!-- Modal para imagen grande -->
+        <div id="modal" onclick="cerrarModal(event)">
+            <span id="cerrar" class="cerrar" onclick="cerrarModal(event)">&times;</span>
+            <img id="imagenGrande" src="" alt="Imagen ampliada" />
+        </div>
+
+        <script src="assets/js/script1.js"></script>
+    </body>
+</html>

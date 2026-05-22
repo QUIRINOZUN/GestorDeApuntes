@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datos del Estudiante</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #261C23;
+            --primary-accent: #A66D03;
+            --secondary-accent: #8C4E03;
+            --dark-accent: #592B02;
+            --light-accent: #8C5C51;
+            --light-bg: #f9f5f0;
+            --card-bg: #ffffff;
+            --text-dark: #261C23;
+            --text-light: #5a4a4f;
+            --border-color: rgba(89, 43, 2, 0.15);
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light-bg);
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--text-dark);
+        }
+        
+        .student-card {
+            max-width: 680px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(38, 28, 35, 0.08);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            margin: 0 0 30px 0;
+            color: var(--text-dark);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+        }
+        
+        .properties-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 25px;
+        }
+        
+        .properties-table tr {
+            transition: all 0.3s ease;
+        }
+        
+        .properties-table tr:hover {
+            background-color: rgba(166, 109, 3, 0.03);
+        }
+        
+        .property-name {
+            width: 35%;
+            padding: 16px 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+            vertical-align: middle;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+        
+        .property-value {
+            padding: 16px 20px;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .property-value input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            background-color: rgba(249, 245, 240, 0.5);
+            color: var(--text-dark);
+        }
+        
+        .property-value input:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 2px rgba(166, 109, 3, 0.2);
+        }
+        
+        .add-property-btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 14px 20px;
+            background-color: rgba(249, 245, 240, 0.8);
+            border: 1px dashed var(--light-accent);
+            color: var(--primary-accent);
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+        }
+        
+        .add-property-btn:hover {
+            background-color: rgba(166, 109, 3, 0.05);
+            border-color: var(--primary-accent);
+        }
+        
+        .add-property-btn::before {
+            content: "+";
+            margin-right: 10px;
+            font-size: 1.4rem;
+            font-weight: 300;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 30px;
+            gap: 12px;
+        }
+        
+        .action-buttons button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+        
+        .save-btn {
+            background: linear-gradient(to right, var(--primary-accent), var(--secondary-accent));
+            color: white;
+            box-shadow: 0 4px 12px rgba(166, 109, 3, 0.2);
+        }
+        
+        .save-btn:hover {
+            background: linear-gradient(to right, var(--secondary-accent), var(--dark-accent));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(166, 109, 3, 0.3);
+        }
+        
+        .cancel-btn {
+            background-color: transparent;
+            color: var(--light-accent);
+            border: 1px solid var(--light-accent);
+        }
+        
+        .cancel-btn:hover {
+            background-color: rgba(140, 92, 81, 0.05);
+            border-color: var(--primary-accent);
+            color: var(--primary-accent);
+        }
+        
+        .remove-prop-btn {
+            background-color: transparent;
+            color: var(--light-accent);
+            border: none;
+            border-radius: 4px;
+            padding: 5px 8px;
+            margin-left: 10px;
+            cursor: pointer;
+            font-weight: normal;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .remove-prop-btn:hover {
+            color: #d32f2f;
+            background-color: rgba(211, 47, 47, 0.05);
+        }
+        
+        .empty-message {
+            color: var(--light-accent);
+            font-style: italic;
+            font-size: 0.9rem;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        /* Efecto decorativo */
+        .student-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-accent), var(--secondary-accent));
+        }
+    </style>
+</head>
+<body>
+    <div class="student-card">
+        <h2>Datos del Estudiante</h2>
+        <table class="properties-table">
+            <tr>
+                <td class="property-name">Nombre completo</td>
+                <td class="property-value">
+                    <input type="text" placeholder="Ingrese el nombre" value="Ing. Juan Carlos Morales Ponce">
+                </td>
+            </tr>
+            <tr>
+                <td class="property-name">Correo electrónico</td>
+                <td class="property-value">
+                    <input type="email" placeholder="Ingrese el correo" value="juan.morales@universidad.edu">
+                </td>
+            </tr>
+            <tr>
+                <td class="property-name">Matrícula</td>
+                <td class="property-value">
+                    <input type="text" placeholder="Ingrese la matrícula" value="A01234567">
+                </td>
+            </tr>
+            <tr>
+                <td class="property-name">Carrera</td>
+                <td class="property-value">
+                    <input type="text" placeholder="Ingrese la carrera" value="Ingeniería en Sistemas">
+                </td>
+            </tr>
+            <tr>
+                <td class="property-name">Semestre</td>
+                <td class="property-value">
+                    <input type="text" placeholder="Ingrese el semestre" value="8° Semestre">
+                </td>
+            </tr>
+        </table>
+        
+        <button class="add-property-btn">Agregar nuevo campo</button>
+        
+        <div class="action-buttons">
+            <button class="cancel-btn">Cancelar</button>
+            <button class="save-btn">Guardar cambios</button>
+        </div>
+    </div>
+</body>
+</html>

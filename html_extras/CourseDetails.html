@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Académica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #261C23;
+            --primary-accent: #A66D03;
+            --secondary-accent: #8C4E03;
+            --dark-accent: #592B02;
+            --light-accent: #8C5C51;
+            --light-bg: #F8F4F3;
+            --text-dark: #2D3748;
+            --text-medium: #4A5568;
+            --text-light: #718096;
+            --white: #FFFFFF;
+            --success: #38A169;
+            --warning: #DD6B20;
+            --danger: #E53E3E;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .platform-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        /* Estilos para la sección del curso */
+        .course-container {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            margin-bottom: 40px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .course-info {
+            padding: 35px 40px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .course-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin: 0 0 25px 0;
+            color: var(--primary-dark);
+            font-weight: 700;
+            padding: 12px 15px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: var(--border-radius);
+            width: 100%;
+            transition: var(--transition);
+            letter-spacing: 0.2px;
+        }
+        
+        .course-title:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 2px rgba(166, 109, 3, 0.2);
+        }
+        
+        .properties-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .properties-table tr {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .properties-table tr:last-child {
+            border-bottom: none;
+        }
+        
+        .property-name {
+            width: 25%;
+            padding: 18px 25px;
+            font-weight: 600;
+            background-color: rgba(0, 0, 0, 0.02);
+            vertical-align: middle;
+            color: var(--text-medium);
+            font-size: 15px;
+        }
+        
+        .property-value {
+            padding: 18px 25px;
+            vertical-align: middle;
+            position: relative;
+        }
+        
+        .property-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            background-color: var(--white);
+            transition: var(--transition);
+            color: var(--text-dark);
+        }
+        
+        .property-input:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 2px rgba(166, 109, 3, 0.2);
+        }
+        
+        .add-property-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 14px;
+            background-color: rgba(0, 0, 0, 0.02);
+            border: none;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            color: var(--primary-accent);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 15px;
+            margin-top: 10px;
+        }
+        
+        .add-property-btn:hover {
+            background-color: rgba(166, 109, 3, 0.05);
+            color: var(--secondary-accent);
+        }
+        
+        .add-property-btn::before {
+            content: "+";
+            margin-right: 10px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        /* Estilos para la sección de unidades */
+        .units-section {
+            padding: 30px 40px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin: 0 0 25px 0;
+            color: var(--primary-dark);
+            font-weight: 600;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(166, 109, 3, 0.1);
+            letter-spacing: 0.3px;
+        }
+        
+        .unit-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 25px 0;
+        }
+        
+        .unit-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 20px;
+            margin-bottom: 15px;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+        }
+        
+        .unit-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-color: rgba(166, 109, 3, 0.3);
+        }
+        
+        .unit-content {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+        }
+        
+        .unit-number {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--primary-accent);
+            min-width: 70px;
+            letter-spacing: 0.5px;
+        }
+        
+        .unit-name {
+            flex-grow: 1;
+            padding: 12px 15px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: var(--border-radius);
+            margin: 0 15px;
+            font-size: 15px;
+            background-color: var(--white);
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .unit-name:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 2px rgba(166, 109, 3, 0.2);
+        }
+        
+        .unit-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .unit-btn {
+            padding: 8px 16px;
+            border-radius: var(--border-radius);
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+        
+        .access-btn {
+            background-color: var(--primary-accent);
+            color: var(--white);
+        }
+        
+        .access-btn:hover {
+            background-color: var(--secondary-accent);
+            transform: translateY(-1px);
+        }
+        
+        .edit-btn {
+            background-color: rgba(0, 0, 0, 0.03);
+            color: var(--text-medium);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .edit-btn:hover {
+            background-color: rgba(0, 0, 0, 0.06);
+            color: var(--text-dark);
+        }
+        
+        .delete-btn {
+            background-color: rgba(229, 62, 62, 0.05);
+            color: var(--danger);
+            border: 1px solid rgba(229, 62, 62, 0.2);
+        }
+        
+        .delete-btn:hover {
+            background-color: rgba(229, 62, 62, 0.1);
+        }
+        
+        .add-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--primary-accent);
+            color: var(--white);
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-size: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-right: 12px;
+            font-weight: 600;
+            box-shadow: 0 2px 10px rgba(166, 109, 3, 0.2);
+        }
+        
+        .add-btn:hover {
+            background-color: var(--secondary-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(166, 109, 3, 0.3);
+        }
+        
+        .add-btn::before {
+            content: "+";
+            margin-right: 8px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .actions-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        /* Estilos para el editor de notas */
+        .notes-editor {
+            padding: 30px 40px;
+            background-color: var(--white);
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+        }
+        
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .editor-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin: 0;
+            letter-spacing: 0.3px;
+        }
+        
+        .editor-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .unit-selector {
+            padding: 12px 15px;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            min-width: 220px;
+            transition: var(--transition);
+            background-color: var(--white);
+            color: var(--text-dark);
+        }
+        
+        .unit-selector:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 2px rgba(166, 109, 3, 0.2);
+        }
+        
+        .date-input {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .topic-input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            margin-bottom: 25px;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .topic-input:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 2px rgba(166, 109, 3, 0.2);
+        }
+        
+        .notes-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+        
+        .remember-section, .notes-section {
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            transition: var(--transition);
+        }
+        
+        .remember-section:hover, .notes-section:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .notes-section-title {
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: var(--primary-dark);
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            letter-spacing: 0.2px;
+        }
+        
+        .remember-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .notes-content {
+            width: 100%;
+            min-height: 250px;
+            border: none;
+            resize: vertical;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            padding: 10px;
+            font-size: 15px;
+            color: var(--text-dark);
+            background-color: transparent;
+        }
+        
+        .notes-content:focus {
+            outline: none;
+        }
+        
+        .summary-section {
+            margin-top: 25px;
+        }
+        
+        .summary-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            letter-spacing: 0.2px;
+        }
+        
+        .summary-title::before {
+            content: "✓";
+            margin-right: 10px;
+            color: var(--success);
+            font-size: 18px;
+        }
+        
+        .summary-content {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            resize: vertical;
+            line-height: 1.7;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+        
+        .summary-content:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 2px rgba(166, 109, 3, 0.2);
+        }
+        
+        .delete-note-btn {
+            background-color: rgba(229, 62, 62, 0.05);
+            color: var(--danger);
+            border: 1px solid rgba(229, 62, 62, 0.2);
+            padding: 8px 16px;
+            border-radius: var(--border-radius);
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+        
+        .delete-note-btn:hover {
+            background-color: rgba(229, 62, 62, 0.1);
+        }
+        
+        .save-note-btn {
+            background-color: var(--primary-accent);
+            color: var(--white);
+            border: none;
+            padding: 12px 28px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 20px;
+            font-size: 15px;
+            box-shadow: 0 2px 10px rgba(166, 109, 3, 0.2);
+            letter-spacing: 0.3px;
+        }
+        
+        .save-note-btn:hover {
+            background-color: var(--secondary-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(166, 109, 3, 0.3);
+        }
+        
+        .cancel-note-btn {
+            background-color: rgba(0, 0, 0, 0.03);
+            color: var(--text-medium);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 12px 28px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 20px;
+            margin-right: 15px;
+            font-size: 15px;
+        }
+        
+        .cancel-note-btn:hover {
+            background-color: rgba(0, 0, 0, 0.06);
+            color: var(--text-dark);
+        }
+        
+        .editor-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .course-info, .units-section, .notes-editor {
+                padding: 25px 30px;
+            }
+            
+            .property-name {
+                width: 30%;
+                padding: 15px 20px;
+            }
+            
+            .property-value {
+                padding: 15px 20px;
+            }
+            
+            .notes-grid {
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .platform-container {
+                padding: 20px 15px;
+            }
+            
+            .course-info, .units-section, .notes-editor {
+                padding: 20px;
+            }
+            
+            .course-title {
+                font-size: 24px;
+            }
+            
+            .section-title, .editor-title {
+                font-size: 20px;
+            }
+            
+            .property-name {
+                width: 35%;
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+            
+            .property-value {
+                padding: 12px 15px;
+            }
+            
+            .unit-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .unit-content {
+                width: 100%;
+                margin-bottom: 0;
+            }
+            
+            .unit-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+            
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .editor-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .editor-controls {
+                width: 100%;
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .unit-selector {
+                width: 100%;
+            }
+            
+            .add-btn, .save-note-btn, .cancel-note-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="platform-container">
+        <!-- Sección del curso -->
+        <div class="course-container">
+            <div class="course-info">
+                <input type="text" class="course-title" value="Matemáticas Avanzadas" placeholder="Ingrese el nombre de la materia">
+                <table class="properties-table">
+                    <tr>
+                        <td class="property-name">Correo electrónico</td>
+                        <td class="property-value">
+                            <input type="email" class="property-input" placeholder="profesor@universidad.edu">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="property-name">Enlace de clase</td>
+                        <td class="property-value">
+                            <input type="url" class="property-input" placeholder="https://aula.universidad.edu/matematicas">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="property-name">Profesor</td>
+                        <td class="property-value">
+                            <input type="text" class="property-input" value="Dr. Alejandro Martínez">
+                        </td>
+                    </tr>
+                </table>
+                
+                <button class="add-property-btn">Agregar propiedad</button>
+            </div>
+            
+            <div class="units-section">
+                <h3 class="section-title">Unidades del Curso</h3>
+                
+                <ul class="unit-list">
+                    <li class="unit-item">
+                        <div class="unit-content">
+                            <span class="unit-number">Unidad I</span>
+                            <input type="text" class="unit-name" value="Fundamentos Matemáticos" placeholder="Nombre de la unidad">
+                        </div>
+                        <div class="unit-actions">
+                            <button class="unit-btn access-btn">Acceder</button>
+                            <button class="unit-btn edit-btn">Editar</button>
+                            <button class="unit-btn delete-btn">Eliminar</button>
+                        </div>
+                    </li>
+                    
+                    <li class="unit-item">
+                        <div class="unit-content">
+                            <span class="unit-number">Unidad II</span>
+                            <input type="text" class="unit-name" value="Cálculo Diferencial" placeholder="Nombre de la unidad">
+                        </div>
+                        <div class="unit-actions">
+                            <button class="unit-btn access-btn">Acceder</button>
+                            <button class="unit-btn edit-btn">Editar</button>
+                            <button class="unit-btn delete-btn">Eliminar</button>
+                        </div>
+                    </li>
+
+                    <li class="unit-item">
+                        <div class="unit-content">
+                            <span class="unit-number">Unidad III</span>
+                            <input type="text" class="unit-name" value="Álgebra Lineal" placeholder="Nombre de la unidad">
+                        </div>
+                        <div class="unit-actions">
+                            <button class="unit-btn access-btn">Acceder</button>
+                            <button class="unit-btn edit-btn">Editar</button>
+                            <button class="unit-btn delete-btn">Eliminar</button>
+                        </div>
+                    </li>
+                </ul>
+                
+                <button class="add-btn">Nueva Unidad</button>
+            </div>
+            
+            <!-- Editor de notas -->
+            <div class="notes-editor">
+                <div class="editor-header">
+                    <h3 class="editor-title">Editor de Notas</h3>
+                    <div class="editor-controls">
+                        <select class="unit-selector">
+                            <option value="">Seleccionar unidad</option>
+                            <option value="1">Unidad I: Fundamentos Matemáticos</option>
+                            <option value="2">Unidad II: Cálculo Diferencial</option>
+                            <option value="3">Unidad III: Álgebra Lineal</option>
+                        </select>
+                        <span class="date-input">Fecha: 15 de octubre de 2024</span>
+                    </div>
+                </div>
+                
+                <input type="text" class="topic-input" placeholder="Título de la nota (ej. Teorema Fundamental del Cálculo)">
+                
+                <div class="notes-grid">
+                    <div class="remember-section">
+                        <div class="notes-section-title">
+                            <span>Conceptos Clave</span>
+                        </div>
+                        <ul class="remember-list">
+                            <textarea class="notes-content" placeholder="Escribe aquí los conceptos principales que debes recordar..."></textarea>
+                        </ul>
+                    </div>
+                    
+                    <div class="notes-section">
+                        <div class="notes-section-title">Desarrollo</div>
+                        <textarea class="notes-content" placeholder="Desarrolla aquí los contenidos, ejemplos y explicaciones..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="summary-section">
+                    <div class="summary-title">Resumen Ejecutivo</div>
+                    <textarea class="summary-content" placeholder="Sintetiza aquí los puntos más importantes de esta nota..."></textarea>
+                </div>
+                
+                <div class="editor-actions">
+                    <button class="cancel-note-btn">Cancelar</button>
+                    <button class="save-note-btn">Guardar Nota</button>
+                </div>
+            </div>
+            
+            <!-- Botón para nueva nota -->
+            <div class="actions-section">
+                <button class="add-btn">Nueva Nota</button>
+                <button class="delete-note-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 5px;">
+                        <path d="M19 7L18.1327 19.1425C18.0579 20.1891 17.187 21 16.1378 21H7.86224C6.81296 21 5.94208 20.1891 5.86732 19.1425L5 7M10 11V17M14 11V17M15 7V4C15 3.44772 14.5523 3 14 3H10C9.44772 3 9 3.44772 9 4V7M4 7H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Eliminar Nota
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

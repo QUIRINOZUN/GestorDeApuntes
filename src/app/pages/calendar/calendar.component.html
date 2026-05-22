@@ -1,0 +1,143 @@
+<div class="calendar-flex-container">
+  <div class="calendar-side-table">
+    <h3>Pendientes</h3>
+    <table class="calendar-table">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Título</th>
+          <th>Descripción</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let event of pendingEvents; let i = index"
+            [id]="'pending-' + event.date"
+            [ngClass]="{'pending-row': true, 'selected': highlightedDate === event.date}"
+            (click)="highlightDate(event.date)">
+          <td>{{ event.date }}</td>
+          <td>{{ event.title }}</td>
+          <td>{{ event.description }}</td>
+          <td>
+            <button class="edit-btn" (click)="editEvent(event, $event)">✏️</button>
+            <button class="delete-btn" (click)="deleteEventById(event, $event)">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="calendar-container">
+    <div class="calendar-header">
+      <button (click)="prevMonth()">&#8592;</button>
+      <span class="calendar-title">
+        <ng-container *ngIf="viewMode === 'month'">
+          {{ currentDate | date: 'MMMM yyyy' }}
+        </ng-container>
+        <ng-container *ngIf="viewMode === 'week'">
+          Semana {{ selectedWeek + 1 }} - {{ selectedMonth + 1 }}/{{ selectedYear }}
+        </ng-container>
+      </span>
+      <button (click)="nextMonth()">&#8594;</button>
+    </div>
+    <div class="calendar-controls" style="display: flex; gap: 10px; justify-content: center; margin-bottom: 10px;">
+      <label>Vista:
+        <select [(ngModel)]="viewMode" (change)="setViewMode(viewMode)">
+          <option value="month">Mes</option>
+          <option value="week">Semana</option>
+        </select>
+      </label>
+      <ng-container *ngIf="viewMode === 'week'">
+        <label>Mes:
+          <select [(ngModel)]="selectedMonth" (change)="onMonthChange(selectedMonth)">
+            <option *ngFor="let m of [].constructor(12); let i = index" [value]="i">{{ i + 1 }}</option>
+          </select>
+        </label>
+        <label>Año:
+          <input type="number" [(ngModel)]="selectedYear" (change)="onYearChange(selectedYear)" style="width: 70px;" />
+        </label>
+        <label>Semana:
+          <select [(ngModel)]="selectedWeek" (change)="onWeekChange(selectedWeek)">
+            <option *ngFor="let w of getWeeksInMonth(selectedYear, selectedMonth); let i = index" [value]="i">{{ i + 1 }}</option>
+          </select>
+        </label>
+      </ng-container>
+    </div>
+    <table class="calendar-table">
+      <thead>
+        <tr>
+          <th *ngFor="let day of ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb']">{{ day }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngIf="viewMode === 'month'">
+          <tr *ngFor="let week of [].constructor(6); let w = index">
+            <td *ngFor="let d of [].constructor(7); let dayIndex = index">
+              <ng-container *ngIf="(w * 7 + dayIndex) >= firstDayOfWeek && (w * 7 + dayIndex) < firstDayOfWeek + daysInMonth">
+                <div class="calendar-day"
+                  [ngClass]="{
+                    'selected': selectedDate === formatDate(year, month, (w * 7 + dayIndex - firstDayOfWeek + 1)),
+                    'today': today === formatDate(year, month, (w * 7 + dayIndex - firstDayOfWeek + 1))
+                  }">
+                  <span (click)="selectDate(w * 7 + dayIndex - firstDayOfWeek + 1)">{{ w * 7 + dayIndex - firstDayOfWeek + 1 }}</span>
+                  <div class="event-list">
+                    <span *ngIf="getEventsForDate(formatDate(year, month, (w * 7 + dayIndex - firstDayOfWeek + 1))).length > 0"
+                          class="activity-bell"
+                          [ngClass]="{'selected': highlightedDate === formatDate(year, month, (w * 7 + dayIndex - firstDayOfWeek + 1))}"
+                          (click)="scrollToPending(formatDate(year, month, (w * 7 + dayIndex - firstDayOfWeek + 1)))"
+                          title="Ver actividades">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-bell">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                      </svg>
+                    </span>
+                  </div>
+                  <button class="add-event-btn" (click)="openEventForm(w * 7 + dayIndex - firstDayOfWeek + 1)">+</button>
+                </div>
+              </ng-container>
+            </td>
+          </tr>
+        </ng-container>
+        <ng-container *ngIf="viewMode === 'week'">
+          <tr>
+            <td *ngFor="let day of getDaysOfWeek(selectedWeek); let dayIndex = index">
+              <ng-container *ngIf="day > 0">
+                <div class="calendar-day"
+                  [ngClass]="{
+                    'selected': selectedDate === formatDate(selectedYear, selectedMonth, day),
+                    'today': today === formatDate(selectedYear, selectedMonth, day)
+                  }">
+                  <span (click)="selectDate(day)">{{ day }}</span>
+                  <div class="event-list">
+                    <span *ngIf="getEventsForDate(formatDate(selectedYear, selectedMonth, day)).length > 0"
+                          class="activity-bell"
+                          [ngClass]="{'selected': highlightedDate === formatDate(selectedYear, selectedMonth, day)}"
+                          (click)="scrollToPending(formatDate(selectedYear, selectedMonth, day))"
+                          title="Ver actividades">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-bell">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                      </svg>
+                    </span>
+                  </div>
+                  <button class="add-event-btn" (click)="openEventForm(day)">+</button>
+                </div>
+              </ng-container>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+    <div class="event-form-modal" *ngIf="showEventForm">
+      <div class="event-form">
+        <h3>{{ isEditing ? 'Editar Actividad' : 'Agregar Actividad' }}</h3>
+        <input type="text" [(ngModel)]="newEvent.title" placeholder="Título de la actividad" />
+        <input type="date" [(ngModel)]="newEvent.date" />
+        <textarea [(ngModel)]="newEvent.description" placeholder="Descripción"></textarea>
+        <div class="event-form-actions">
+          <button (click)="saveEvent()">Guardar</button>
+          <button (click)="showEventForm = false">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

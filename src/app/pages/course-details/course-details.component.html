@@ -1,0 +1,73 @@
+<div class="course-details-wrapper">
+  <div class="header-section">
+    <div class="course-title-group">
+      <h2>{{ course?.name }}</h2>
+      <div class="instructor-name">
+        <span><strong>Instructor:</strong> {{ course?.instructor }}</span>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="delete-course-btn" (click)="deleteCourse()">Eliminar curso</button>
+    </div>
+  </div>
+
+  <div class="units-section">
+    <h3>Unidades</h3>
+    <ul class="units-list">
+      <li *ngFor="let unit of units; let i = index" class="unit-item">
+        <div class="unit-info">
+          <span class="unit-name"><strong>{{ unit.name }}</strong></span>
+          <span class="unit-desc">{{ unit.description }}</span>
+        </div>
+        <div class="unit-actions">
+          <button (click)="goToUnitDetails(i)" class="access-btn">Acceder</button>
+          <button class="delete-btn" (click)="removeUnit(i)">Eliminar</button>
+        </div>
+      </li>
+    </ul>
+    <button *ngIf="!showNewUnitForm" class="add-btn" (click)="showAddUnitForm()">Nueva Unidad</button>
+    <div *ngIf="showNewUnitForm" class="new-unit-form">
+      <input [(ngModel)]="newUnit.name" placeholder="Nombre de la unidad" />
+      <input [(ngModel)]="newUnit.description" placeholder="Descripción" />
+      <button class="add-btn" (click)="addUnit()">Agregar</button>
+      <button class="cancel-btn" (click)="cancelNewUnit()">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="notes-section">
+    <button *ngIf="!showNewNoteForm" class="add-btn" (click)="showAddNoteForm()">Nueva Nota</button>
+    <div *ngIf="showNewNoteForm" class="notes-editor">
+      <div class="editor-header">
+        <h3 class="editor-title">Nueva Nota</h3>
+        <div class="editor-controls">
+          <select class="unit-selector" [(ngModel)]="newNote.unit_id">
+            <option value="">Seleccionar unidad</option>
+            <option *ngFor="let unit of units" [value]="unit.id">{{ unit.name }}</option>
+          </select>
+          <span class="date-input">Fecha: {{ today | date:'dd/MM/yyyy' }}</span>
+        </div>
+      </div>
+      <input type="text" class="topic-input" placeholder="Título de la nota" [(ngModel)]="newNote.title">
+      <div class="notes-grid">
+        <div class="remember-section">
+          <div class="notes-section-title">
+            <span>Conceptos Clave</span>
+          </div>
+          <textarea class="notes-content" placeholder="Escribe aquí los conceptos principales..." [(ngModel)]="newNote.keyConcepts"></textarea>
+        </div>
+        <div class="notes-section">
+          <div class="notes-section-title">Desarrollo</div>
+          <textarea class="notes-content" placeholder="Desarrolla aquí los contenidos, ejemplos y explicaciones..." [(ngModel)]="newNote.content"></textarea>
+        </div>
+      </div>
+      <div class="summary-section">
+        <div class="summary-title">Resumen Ejecutivo</div>
+        <textarea class="summary-content" placeholder="Sintetiza aquí los puntos más importantes..." [(ngModel)]="newNote.summary"></textarea>
+      </div>
+      <div class="editor-actions">
+        <button class="cancel-btn" (click)="cancelNewNote()">Cancelar</button>
+        <button class="save-btn" (click)="addNote()">Guardar Nota</button>
+      </div>
+    </div>
+  </div>
+</div>

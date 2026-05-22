@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Registro | QuiriNotes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f5f3f0;
+            color: #592B02;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .form-container {
+            width: 450px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(89, 43, 2, 0.1);
+            background-color: #fff;
+            border: 1px solid rgba(166, 109, 3, 0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #A66D03;
+            margin-bottom: 30px;
+            font-size: 32px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: 600;
+            color: #592B02;
+            font-size: 15px;
+            letter-spacing: 0.3px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            margin-top: 8px;
+            border: 1px solid rgba(166, 109, 3, 0.3);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 15px;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fcfbf9;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #BC4E03;
+            box-shadow: 0 0 0 3px rgba(188, 78, 3, 0.1);
+            background-color: #fff;
+        }
+
+        input::placeholder {
+            color: rgba(89, 43, 2, 0.4);
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 16px;
+            width: 100%;
+            background-color: #BC4E03;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        button:hover {
+            background-color: #A66D03;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(166, 109, 3, 0.2);
+        }
+
+        .error-message {
+            color: #BC5C51;
+            font-size: 13px;
+            margin-top: 8px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .message {
+            margin-top: 25px;
+            padding: 16px;
+            border-radius: 8px;
+            background-color: #f9f5f0;
+            text-align: center;
+            display: none;
+            border-left: 4px solid; #26IC23
+        }
+
+        .message p {
+            margin: 5px 0;
+            color: #592B02;
+        }
+
+        @media (max-width: 600px) {
+            .form-container {
+                width: 100%;
+                padding: 30px 25px;
+            }
+            
+            h2 {
+                font-size: 28px;
+            }
+            
+            button {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h2>Regístrate en QuiriNotes</h2>
+            <form>
+                <label>Usuario</label>
+                <input type="text" placeholder="Nombre de usuario">
+                <div class="error-message">
+                    El usuario es requerido.
+                </div>
+
+                <label>Correo electrónico</label>
+                <input type="email" placeholder="ejemplo@correo.com">
+                <div class="error-message">
+                    Correo inválido.
+                </div>
+
+                <label>Contraseña</label>
+                <input type="password" placeholder="Crea una contraseña segura">
+
+                <label>Confirmar Contraseña</label>
+                <input type="password" placeholder="Repite tu contraseña">
+                <div class="error-message">
+                    Las contraseñas no coinciden.
+                </div>
+
+                <button type="submit">Crear Cuenta</button>
+            </form>
+            <div class="message">
+                <p>Mensaje de ejemplo</p>
+                <p>Estado actual: Registro exitoso</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+FLUJO DE INTERFACES Y ELEMENTOS INTERACTIVOS DEL PROYECTO
+
+1. Pantalla de Inicio (Home)
+- Funcionalidad: Es la primera pantalla que ve el usuario al ingresar al sistema. Su objetivo es dar la bienvenida y ofrecer una visión rápida de las actividades más relevantes y próximas.
+- Elementos interactivos: Muestra un mensaje de bienvenida personalizado y una sección de notificaciones de actividades próximas (tareas/eventos), permitiendo al usuario mantenerse informado de sus compromisos.
+- El usuario puede hacer clic en el título de una notificación para navegar directamente al detalle de la actividad, facilitando el acceso rápido a información importante.
+
+2. Mis Cursos
+- Funcionalidad: Permite al usuario gestionar y visualizar todos los cursos en los que está inscrito o que administra. Es el punto de partida para la organización académica.
+- Elementos interactivos: Presenta una lista de cursos con nombre e instructor, facilitando la identificación rápida de cada materia.
+- El usuario puede acceder al detalle de un curso mediante el botón "Acceder al curso", lo que le permite profundizar en la información y gestión de cada curso.
+- Ofrece la opción de crear un nuevo curso con el botón "Nuevo Curso", mostrando un formulario para ingresar nombre e instructor, y botones para "Crear" o "Cancelar", promoviendo la autogestión académica.
+
+3. Detalles del Curso
+- Funcionalidad: Proporciona una visión detallada de un curso específico, permitiendo la gestión integral de sus componentes (unidades y notas).
+- Elementos interactivos: Muestra el nombre del curso y el instructor para referencia rápida.
+- Permite eliminar el curso con el botón "Eliminar curso", facilitando la administración de la carga académica.
+- Presenta la lista de unidades asociadas al curso, con opciones para acceder al detalle de una unidad ("Acceder") o eliminarla ("Eliminar"), promoviendo la organización modular.
+- Permite crear nuevas unidades mediante el botón "Nueva Unidad", mostrando un formulario para ingresar nombre y descripción, con botones para "Agregar" o "Cancelar".
+- Ofrece la opción de crear nuevas notas con el botón "Nueva Nota", abriendo un editor para seleccionar unidad, ingresar título, conceptos clave, desarrollo y resumen, con botones para "Guardar Nota" o "Cancelar". Esto fomenta la toma de apuntes estructurada y centralizada.
+
+4. Detalles de la Unidad
+- Funcionalidad: Permite al usuario gestionar y consultar la información específica de una unidad dentro de un curso, facilitando el seguimiento del avance académico.
+- Elementos interactivos: Muestra el nombre, descripción, fechas y estado de la unidad, brindando contexto sobre el contenido y su progreso.
+- El usuario puede editar las fechas y el estado de la unidad, y guardar los cambios, lo que ayuda a mantener la información actualizada.
+- Incluye un botón para volver al curso principal ("Volver a la materia"), facilitando la navegación.
+- Permite agregar nuevas notas relacionadas con la unidad mediante el botón "Agregar nueva nota", mostrando un formulario para ingresar título, recordatorio, contenido y síntesis, con botones para "Guardar" o "Cancelar".
+- Presenta la lista de notas asociadas a la unidad, permitiendo editar ("Editar") o eliminar ("Eliminar") cada una, lo que promueve la gestión eficiente del material de estudio.
+
+5. Calendario
+- Funcionalidad: Centraliza la gestión de actividades y eventos académicos, permitiendo al usuario planificar y visualizar sus pendientes de manera intuitiva.
+- Elementos interactivos: Muestra una tabla de pendientes (actividades/eventos) con opciones para editar o eliminar cada uno, facilitando la actualización y organización de tareas.
+- Permite navegar entre meses y semanas, cambiar la vista (mes/semana), y seleccionar mes, año y semana, adaptándose a las preferencias del usuario.
+- El usuario puede seleccionar un día en el calendario para ver detalles o agregar una nueva actividad/evento con el botón "+", promoviendo la planificación proactiva.
+- Los días con actividades se indican con un ícono de campana, y al hacer clic se resaltan los pendientes de ese día, mejorando la visibilidad de compromisos.
+- Ofrece formularios modales para agregar o editar actividades/eventos, con campos para título, fecha y descripción, y botones para "Guardar" o "Cancelar", asegurando una gestión ágil y clara.
+
+6. Tareas Pendientes
+- Funcionalidad: Permite al usuario llevar un control detallado de las tareas académicas, priorizarlas y dar seguimiento a su estado de avance.
+- Elementos interactivos: Presenta una tabla con las tareas, su materia, estado, fecha y prioridad, brindando una visión clara de las obligaciones.
+- El usuario puede editar una tarea (✏️), guardar cambios (💾), o eliminarla (🗑️), facilitando la actualización y depuración de pendientes.
+- Permite agregar nuevas tareas con el botón "+", mostrando un formulario para ingresar los datos y botones para guardar (💾) o cancelar (✖️), promoviendo la organización y planificación personal.
+
+7. Perfil de Usuario
+- Funcionalidad: Ofrece al usuario la posibilidad de gestionar su información personal y credenciales de acceso, garantizando la seguridad y personalización de la experiencia.
+- Elementos interactivos: Permite ver y editar el nombre de usuario y correo electrónico, con botones para "Editar", "Guardar" y "Cancelar", asegurando que los datos estén siempre actualizados.
+- Incluye la opción de cambiar la contraseña mediante un formulario modal, con campos para la contraseña actual, nueva y confirmación, y botones para "Guardar" o "Cancelar", reforzando la seguridad de la cuenta.
+- Permite cerrar sesión con el botón "Cerrar sesión", protegiendo la privacidad y el acceso a la información.
+
+8. Datos del Estudiante
+- Funcionalidad: Permite la gestión personalizada de la información académica y personal del estudiante, adaptándose a necesidades específicas.
+- Elementos interactivos: Muestra una tabla con propiedades y valores del estudiante, facilitando la consulta y edición de datos relevantes.
+- El usuario puede editar los campos existentes y eliminar propiedades en modo edición, manteniendo la información precisa y relevante.
+- Permite agregar nuevos campos en modo edición, adaptándose a requerimientos particulares.
+- Ofrece la posibilidad de guardar o cancelar los cambios realizados, asegurando el control sobre la información.
+- El modo edición se activa con el botón "Editar", brindando flexibilidad y facilidad de uso.

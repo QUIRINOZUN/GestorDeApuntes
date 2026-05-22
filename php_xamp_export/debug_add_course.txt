@@ -1,0 +1,10 @@
+POST: Array
+(
+)
+
+JSON: Array
+(
+    [name] => Español
+    [instructor] => Jose Luis Quiñones
+    [user_id] => 6
+)

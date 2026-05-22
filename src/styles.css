@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Paleta GenFrisk04 */
+  --color-darkest: #030404; /* GenFrisk04-1 */
+  --color-dark: #1D1F21;   /* GenFrisk04-2 */
+  --color-green-dark: #07201D; /* GenFrisk04-3 */
+  --color-green: #0F2823;  /* GenFrisk04-4 */
+  --color-light: #DDDEE5;  /* GenFrisk04-5 */
+
+  /* Alias para compatibilidad */
+  --c1: var(--color-darkest);
+  --c2: var(--color-dark);
+  --c3: var(--color-green-dark);
+  --c4: var(--color-green);
+  --c5: var(--color-light);
+
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(30, 51, 64, 0.10);
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+/* Estilos para el fondo de toda la aplicación */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  background-image: url('./assets/fondo.jpg');
+  background-size: cover; /* Cubre todo el espacio */
+  background-position: center; /* Centra la imagen */
+  background-repeat: no-repeat; /* Evita que se repita */
+  background-attachment: fixed; /* Fija el fondo al desplazarse */
+  font-family: Arial, sans-serif; /* Opcional: fuente base */
+}

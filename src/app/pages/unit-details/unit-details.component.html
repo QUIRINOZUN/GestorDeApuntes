@@ -1,0 +1,82 @@
+<div class="unit-container">
+  <!-- Encabezado de la unidad -->
+  <div class="unit-header" *ngIf="unidad">
+    <h1 class="unit-title">{{ unidad.name }}</h1>
+    <div class="unit-description">{{ unidad.description }}</div>
+    <div class="unit-period">
+      <label>
+        Fecha de inicio:
+        <input type="date" [(ngModel)]="editPeriodStart" placeholder="Inicio">
+      </label>
+      <label>
+        Fecha de fin:
+        <input type="date" [(ngModel)]="editPeriodEnd" placeholder="Fin">
+      </label>
+      <label>
+        Estado:
+        <select [(ngModel)]="editStatus">
+          <option value="Sin empezar">Sin empezar</option>
+          <option value="En progreso">En progreso</option>
+          <option value="Finalizado">Finalizado</option>
+        </select>
+      </label>
+      <button (click)="saveUnidad()">Guardar</button>
+    </div>
+    <button class="back-button" (click)="goBack()">
+      <span>←</span>
+      <span>Volver a la materia</span>
+    </button>
+  </div>
+  <!-- Botón para agregar nueva nota -->
+  <div class="notes-list">
+    <button class="add-note-btn" style="margin-bottom: 24px;" (click)="addNote()">Agregar nueva nota</button>
+    <!-- Formulario de agregar/editar nota -->
+    <div class="note-card" *ngIf="showNoteForm" style="margin-bottom: 24px; background: #fff9f5; border: 1px solid #e0d7ca;">
+      <div class="note-header">
+        <input type="text" [(ngModel)]="noteForm.title" placeholder="Título de la nota" class="note-input" style="width: 100%; font-size: 1.2em; margin-bottom: 8px;" />
+      </div>
+      <div class="note-content" style="display: flex; gap: 24px;">
+        <div class="remember-section" style="flex: 1;">
+          <div class="section-title">Recordatorio</div>
+          <textarea [(ngModel)]="noteForm.reminders" placeholder="Escribe un recordatorio..." class="reminder-input" style="width: 100%; min-height: 40px;"></textarea>
+        </div>
+        <div class="content-section" style="flex: 2;">
+          <textarea [(ngModel)]="noteForm.content" placeholder="Contenido" class="note-textarea" style="width: 100%; min-height: 80px;"></textarea>
+        </div>
+      </div>
+      <div class="note-summary">
+        <div class="summary-title">SÍNTESIS</div>
+        <textarea [(ngModel)]="noteForm.summary" placeholder="Resumen o síntesis" class="summary-textarea" style="width: 100%; min-height: 40px;"></textarea>
+      </div>
+      <div class="note-form-actions" style="margin-top: 12px; display: flex; gap: 12px;">
+        <button (click)="saveNote()">Guardar</button>
+        <button (click)="cancelNote()">Cancelar</button>
+      </div>
+    </div>
+    <!-- Listado de notas -->
+    <h2 class="notes-title">Apuntes Académicos</h2>
+    <div class="note-card" *ngFor="let note of notes; let i = index">
+      <div class="note-header">
+        <h3 class="note-topic">{{ note.title }}</h3>
+        <span class="note-date">{{ note.date }}</span>
+      </div>
+      <div class="note-content">
+        <div class="remember-section">
+          <div class="section-title">Recordatorio</div>
+          <div class="remember-text">{{ note.reminders }}</div>
+        </div>
+        <div class="content-section">
+          <div class="note-text">{{ note.content }}</div>
+        </div>
+      </div>
+      <div class="note-summary">
+        <div class="summary-title">SÍNTESIS</div>
+        <div class="summary-text">{{ note.summary }}</div>
+      </div>
+      <div class="note-actions">
+        <button class="note-action-btn edit-btn" (click)="editNote(i)">✏️ Editar</button>
+        <button class="note-action-btn delete-btn" (click)="deleteNote(i)">🗑️ Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>

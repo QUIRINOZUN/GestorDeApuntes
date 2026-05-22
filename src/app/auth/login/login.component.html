@@ -1,0 +1,42 @@
+<div class="login-wrapper">
+  <div class="logo-section">
+    <div class="logo-container">
+      <!-- Cambia la ruta si tu logo está en otra carpeta -->
+      <img src="assets/L F.png" alt="Logo de QuiriNotes" class="logo-img">
+      <div class="logo-text">QuiriNotes</div>
+      <div class="logo-subtext">Organiza tus apuntes y potencia tu aprendizaje</div>
+    </div>
+  </div>
+  <div class="form-section">
+    <div class="form-container">
+      <h2>Iniciar Sesión</h2>
+      <form (ngSubmit)="login()" autocomplete="off">
+        <label>Usuario o Correo</label>
+        <input type="text" [(ngModel)]="username" name="username" placeholder="Ingresa tu usuario o email" required>
+        <div class="error-message" *ngIf="!username && errorMessage">
+          El usuario es requerido.
+        </div>
+
+        <label>Contraseña</label>
+        <input type="password" [(ngModel)]="password" name="password" placeholder="Ingresa tu contraseña" required>
+        <div class="forgot-password">
+          <a href="#" (click)="$event.preventDefault()">¿Olvidaste tu contraseña?</a>
+        </div>
+        <div class="error-message" *ngIf="!password && errorMessage">
+          La contraseña es requerida.
+        </div>
+
+        <button type="submit" [disabled]="loading" class="btn-white-text">Acceder a mi cuenta</button>
+      </form>
+      <div class="message" *ngIf="errorMessage">
+        <p>{{ errorMessage }}</p>
+      </div>
+      <div class="message" *ngIf="!errorMessage && loading">
+        <p>Procesando...</p>
+      </div>
+      <div style="margin-top: 18px; text-align: center;">
+        ¿No tienes cuenta? <a href="#" (click)="goToRegister()">Regístrate aquí</a>
+      </div>
+    </div>
+  </div>
+</div>

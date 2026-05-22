@@ -1,0 +1,187 @@
+.main-header {
+    background: linear-gradient(90deg, var(--color-dark) 0%, var(--color-green-dark) 100%);
+    color: var(--color-light);
+    padding: 0.8rem 2rem;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    font-family: 'Raleway', sans-serif;
+    border-bottom: 1px solid var(--color-green);
+}
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.3s ease;
+}
+.logo:hover {
+    transform: scale(1.02);
+}
+.logo-img {
+    height: 42px;
+    width: auto;
+    filter: drop-shadow(0 2px 4px var(--c8));
+}
+.logo-text {
+    font-size: 1.8rem;
+    font-weight: 600;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 0.5px;
+    color: var(--color-light);
+    text-shadow: 0 2px 4px var(--color-green);
+}
+.main-nav {
+    display: block;
+    background: transparent;
+}
+.nav-list {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 1.8rem;
+    margin: 0;
+    padding: 0;
+}
+.nav-link {
+    color: var(--color-light);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.6rem 0;
+    position: relative;
+    transition: var(--transition);
+    font-size: 1.1rem;
+    letter-spacing: 0.3px;
+}
+.nav-link:hover {
+    color: var(--color-green);
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-green), var(--color-light));
+    transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.nav-link:hover::after {
+    width: 100%;
+}
+.btn-container {
+    display: flex;
+    gap: 1rem;
+    margin-left: 1.5rem;
+}
+.login-btn {
+    background: linear-gradient(135deg, var(--color-green), var(--color-green-dark));
+    color: var(--color-light);
+    border: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1rem;
+    box-shadow: 0 4px 8px var(--color-green-dark);
+    letter-spacing: 0.5px;
+    font-family: 'Raleway', sans-serif;
+}
+.login-btn:hover {
+    background: linear-gradient(135deg, var(--color-darkest), var(--color-green));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px var(--color-green-dark);
+}
+.register-btn {
+    background: transparent;
+    color: var(--color-light);
+    border: 2px solid var(--color-green);
+    padding: 0.6rem 1.5rem;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1rem;
+    box-shadow: 0 4px 8px var(--color-dark);
+    letter-spacing: 0.5px;
+    font-family: 'Raleway', sans-serif;
+}
+.register-btn:hover {
+    background: var(--color-dark);
+    border-color: var(--color-green-dark);
+    color: var(--color-green);
+    transform: translateY(-2px);
+}
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-light);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.mobile-menu-btn:hover {
+    transform: rotate(90deg);
+    color: var(--color-green);
+}
+@media (max-width: 992px) {
+    .logo-text {
+        font-size: 1.5rem;
+    }
+    .nav-list {
+        gap: 1.2rem;
+    }
+}
+@media (max-width: 768px) {
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--color-dark);
+        padding: 1.5rem;
+        box-shadow: 0 10px 20px var(--color-green-dark);
+        border-top: 1px solid var(--color-green);
+    }
+    .nav-list {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: flex-start;
+        padding: 0 2rem;
+    }
+    .nav-item {
+        width: 100%;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--color-green);
+    }
+    .nav-item:last-child {
+        border-bottom: none;
+    }
+    .btn-container {
+        flex-direction: column;
+        width: 100%;
+        margin-left: 0;
+        margin-top: 1rem;
+        gap: 1rem;
+    }
+    .login-btn, .register-btn {
+        width: 100%;
+        text-align: center;
+    }
+    .mobile-menu-btn {
+        display: block;
+    }
+    .nav-active {
+        display: block;
+    }
+}

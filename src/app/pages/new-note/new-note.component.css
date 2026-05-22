@@ -1,0 +1,27 @@
+.notes-container {
+  padding: 2rem 1.5rem;
+  max-width: 800px;
+  margin: 2rem auto;
+  background: var(--c10);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-family: 'Inter', 'Montserrat', 'Raleway', sans-serif;
+}
+
+input, textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid var(--c8);
+  border-radius: var(--radius);
+  background: var(--c9);
+  color: var(--c2);
+  transition: var(--transition);
+}
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--c6);
+  box-shadow: 0 0 0 2px var(--c8);
+}

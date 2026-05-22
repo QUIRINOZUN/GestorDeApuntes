@@ -1,0 +1,50 @@
+.home-container {
+  width: 100%;
+  min-height: 80vh;
+  padding-top: 40px;
+  display: block;
+}
+
+.home-container h1 {
+  text-align: center;
+  font-size: 2.6em;
+  color: var(--color-light);
+  margin-bottom: 40px;
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 12px var(--color-green-dark);
+  color: black;
+}
+
+.notifications-section {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--color-light);
+  border-radius: 20px;
+  box-shadow: 0 6px 32px var(--color-green-dark);
+  padding: 48px 36px;
+  margin-bottom: 40px;
+  font-size: 1.25em;
+  color: var(--color-dark);
+  border-left: 10px solid var(--color-green);
+  border-top: 2px solid var(--color-green-dark);
+  border-right: 2px solid var(--color-green-dark);
+  border-bottom: 2px solid var(--color-green-dark);
+  position: relative;
+}
+
+.notifications-section .notification-title {
+  color: var(--color-green-dark);
+  font-size: 1.4em;
+  font-weight: 700;
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
+}
+
+.notifications-section .notification-icon {
+  color: var(--color-green);
+  font-size: 2em;
+  margin-right: 10px;
+  vertical-align: middle;
+}

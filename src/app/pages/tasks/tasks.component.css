@@ -1,0 +1,138 @@
+/* Estilos para la tabla de tareas */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1 {
+  color: #592B02;
+  text-align: center;
+  margin-bottom: 40px;
+  font-weight: 600;
+  font-size: 2.8rem;
+  letter-spacing: 1px;
+}
+
+.boton-mas {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #A66D03;
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 40px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(89, 43, 2, 0.2);
+  transition: all 0.3s ease;
+  margin-top: 30px;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+.boton-mas:hover {
+  transform: translateX(-50%) scale(1.05);
+  background-color: #8C4E03;
+  box-shadow: 0 5px 15px rgba(89, 43, 2, 0.3);
+}
+
+.task-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(38, 28, 35, 0.08);
+}
+
+.task-table thead {
+  background: linear-gradient(135deg, #A66D03 0%, #592B02 100%);
+  color: white;
+}
+
+.task-table th {
+  padding: 18px 25px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 1.1rem;
+  letter-spacing: 0.8px;
+}
+
+.task-table td {
+  padding: 18px 25px;
+  border-bottom: 1px solid rgba(140, 92, 81, 0.1);
+  vertical-align: middle;
+}
+
+.task-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.task-table tbody tr:hover {
+  background-color: rgba(166, 109, 3, 0.03);
+}
+
+.task-name {
+  font-weight: 500;
+  color: #261C23;
+  font-size: 1.05rem;
+}
+
+.subject {
+  font-weight: 400;
+  color: #8C5C51;
+  font-style: italic;
+}
+
+.edit-input, .edit-select {
+  padding: 8px 12px;
+  border: 1px solid rgba(140, 92, 81, 0.3);
+  border-radius: 4px;
+  width: 90%;
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.edit-select {
+  padding: 8px;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  margin: 0 8px;
+  padding: 5px;
+  transition: all 0.2s ease;
+  color: #8C5C51;
+  opacity: 0.7;
+}
+
+.edit-btn:hover {
+  color: #A66D03;
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.delete-btn:hover {
+  color: #592B02;
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.2rem;
+  }
+  .task-table {
+    display: block;
+    overflow-x: auto;
+  }
+  .task-table th, .task-table td {
+    padding: 14px 18px;
+  }
+}

@@ -1,0 +1,88 @@
+<div class="container">
+  <h1>Tareas Pendientes</h1>
+  <table class="task-table">
+    <thead>
+      <tr>
+        <th>Tarea</th>
+        <th>Materia</th>
+        <th>Estado</th>
+        <th>Fecha</th>
+        <th>Prioridad</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let task of tasks; let i = index">
+        <td>
+          <span class="task-name" *ngIf="!task.editing">{{ task.description }}</span>
+          <input *ngIf="task.editing" class="edit-input" [(ngModel)]="task.description" />
+        </td>
+        <td>
+          <span class="subject" *ngIf="!task.editing">{{ getMateriaNombre(task.curso_id) }}</span>
+          <select *ngIf="task.editing" class="edit-select" [(ngModel)]="task.curso_id">
+            <option [ngValue]="0">Selecciona materia</option>
+            <option *ngFor="let course of courses" [ngValue]="course.id">{{ course.name }}</option>
+          </select>
+        </td>
+        <td>
+          <span *ngIf="!task.editing">{{ task.status }}</span>
+          <select *ngIf="task.editing" class="edit-select" [(ngModel)]="task.status">
+            <option value="Pendiente">Pendiente</option>
+            <option value="En curso">En curso</option>
+            <option value="Completado">Completado</option>
+          </select>
+        </td>
+        <td>
+          <span *ngIf="!task.editing">{{ task.due_date }}</span>
+          <input *ngIf="task.editing" class="edit-input" type="date" [(ngModel)]="task.due_date" />
+        </td>
+        <td>
+          <span *ngIf="!task.editing">{{ task.priority }}</span>
+          <select *ngIf="task.editing" class="edit-select" [(ngModel)]="task.priority">
+            <option value="alta">Alta</option>
+            <option value="media">Media</option>
+            <option value="baja">Baja</option>
+          </select>
+        </td>
+        <td>
+          <button class="action-btn edit-btn" *ngIf="!task.editing" (click)="editTask(i)">✏️</button>
+          <button class="action-btn edit-btn" *ngIf="task.editing" (click)="saveTask(i)">💾</button>
+          <button class="action-btn delete-btn" (click)="deleteTask(i)">🗑️</button>
+        </td>
+      </tr>
+      <tr *ngIf="showNewTaskForm">
+        <td>
+          <input class="edit-input" [(ngModel)]="newTask.description" placeholder="Descripción" />
+        </td>
+        <td>
+          <select class="edit-select" [(ngModel)]="newTask.curso_id">
+            <option [ngValue]="0">Selecciona materia</option>
+            <option *ngFor="let course of courses" [ngValue]="course.id">{{ course.name }}</option>
+          </select>
+        </td>
+        <td>
+          <select class="edit-select" [(ngModel)]="newTask.status">
+            <option value="Pendiente">Pendiente</option>
+            <option value="En curso">En curso</option>
+            <option value="Completado">Completado</option>
+          </select>
+        </td>
+        <td>
+          <input class="edit-input" type="date" [(ngModel)]="newTask.due_date" />
+        </td>
+        <td>
+          <select class="edit-select" [(ngModel)]="newTask.priority">
+            <option value="alta">Alta</option>
+            <option value="media">Media</option>
+            <option value="baja">Baja</option>
+          </select>
+        </td>
+        <td>
+          <button class="action-btn edit-btn" (click)="saveNewTask()">💾</button>
+          <button class="action-btn delete-btn" (click)="cancelNewTask()">✖️</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <button class="boton-mas" (click)="addTask()">+</button>
+</div>

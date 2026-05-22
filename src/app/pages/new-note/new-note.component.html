@@ -1,0 +1,14 @@
+<div class="notes-container">
+  <h2>Nueva Nota Académica</h2>
+
+  <label>Tema:</label>
+  <input type="text" [(ngModel)]="tema" placeholder="Tema de la clase" />
+
+  <label>Apuntes:</label>
+  <textarea [(ngModel)]="contenido" placeholder="Contenido de la clase..."></textarea>
+
+  <label>Síntesis:</label>
+  <textarea [(ngModel)]="sintesis" placeholder="Resumen o conclusiones..."></textarea>
+
+  <button (click)="guardarNota()">Guardar Nota</button>
+</div>

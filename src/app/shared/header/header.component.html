@@ -1,0 +1,29 @@
+<header class="main-header">
+  <div class="header-container">
+    <div class="logo" routerLink="/home" style="cursor:pointer;">
+      <img src="assets/L F.png" alt="Logo" class="logo-img">
+      <span class="logo-text">QuiriNotes</span>
+    </div>
+    <nav class="main-nav" [ngClass]="{ 'nav-active': navActive }">
+      <ul class="nav-list">
+        <ng-container *ngIf="isAuthenticated; else guestLinks">
+          <li class="nav-item"><a routerLink="/home" routerLinkActive="active" class="nav-link">Inicio</a></li>
+          <li class="nav-item"><a routerLink="/courses" routerLinkActive="active" class="nav-link">Cursos</a></li>
+          <li class="nav-item"><a routerLink="/tasks" routerLinkActive="active" class="nav-link">Pendientes</a></li>
+          <li class="nav-item"><a routerLink="/calendar" routerLinkActive="active" class="nav-link">Calendario</a></li>
+          <li class="nav-item"><a routerLink="/profile" routerLinkActive="active" class="nav-link">Perfil</a></li>
+          <li class="nav-item"><span class="nav-user">{{ username }}</span></li>
+        </ng-container>
+        <ng-template #guestLinks>
+          <li class="nav-item btn-container">
+            <a routerLink="/login" class="login-btn">Iniciar sesión</a>
+            <button class="register-btn" (click)="goToRegister()">Regístrate</button>
+          </li>
+        </ng-template>
+      </ul>
+    </nav>
+    <button class="mobile-menu-btn" (click)="toggleMenu()">
+      <span class="menu-icon">☰</span>
+    </button>
+  </div>
+</header>

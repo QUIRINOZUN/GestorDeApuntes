@@ -1,0 +1,38 @@
+<div class="container">
+  <div class="form-container">
+    <h2>Regístrate en QuiriNotes</h2>
+    <form (ngSubmit)="register()" autocomplete="off">
+      <label>Usuario</label>
+      <input type="text" [(ngModel)]="username" name="username" placeholder="Nombre de usuario" required>
+      <div class="error-message" *ngIf="!username && errorMessage">
+        El usuario es requerido.
+      </div>
+
+      <label>Correo electrónico</label>
+      <input type="email" [(ngModel)]="email" name="email" placeholder="ejemplo@correo.com" required>
+      <div class="error-message" *ngIf="!validateEmail(email) && email && errorMessage">
+        Correo inválido.
+      </div>
+
+      <label>Contraseña</label>
+      <input type="password" [(ngModel)]="password" name="password" placeholder="Crea una contraseña segura" required>
+
+      <label>Confirmar Contraseña</label>
+      <input type="password" [(ngModel)]="confirmPassword" name="confirmPassword" placeholder="Repite tu contraseña" required>
+      <div class="error-message" *ngIf="password !== confirmPassword && confirmPassword && errorMessage">
+        Las contraseñas no coinciden.
+      </div>
+
+      <button type="submit" [disabled]="loading" class="btn-white">Crear Cuenta</button>
+    </form>
+    <div class="message" *ngIf="errorMessage">
+      <p>{{ errorMessage }}</p>
+    </div>
+    <div class="message" *ngIf="successMessage">
+      <p>{{ successMessage }}</p>
+    </div>
+    <div style="margin-top: 18px; text-align: center;">
+      ¿Ya tienes cuenta? <a href="#" (click)="goToLogin()">Inicia sesión aquí</a>
+    </div>
+  </div>
+</div>

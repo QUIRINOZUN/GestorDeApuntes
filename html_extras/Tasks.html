@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tareas Pendientes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #261C23;
+            --primary: #A66D03;
+            --primary-dark: #8C4E03;
+            --primary-darker: #592B02;
+            --accent: #8C5C51;
+            --light: #f8f4f0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light);
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--dark-bg);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--primary-darker);
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 600;
+            font-size: 2.8rem;
+            letter-spacing: 1px;
+        }
+
+        .boton-mas {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 40px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(89, 43, 2, 0.2);
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            margin-left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .boton-mas:hover {
+            transform: translateX(-50%) scale(1.05);
+            background-color: var(--primary-dark);
+            box-shadow: 0 5px 15px rgba(89, 43, 2, 0.3);
+        }
+
+        .task-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(38, 28, 35, 0.08);
+        }
+
+        .task-table thead {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-darker) 100%);
+            color: white;
+        }
+
+        .task-table th {
+            padding: 18px 25px;
+            text-align: left;
+            font-weight: 500;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.8px;
+        }
+
+        .task-table td {
+            padding: 18px 25px;
+            border-bottom: 1px solid rgba(140, 92, 81, 0.1);
+            vertical-align: middle;
+        }
+
+        .task-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .task-table tbody tr:hover {
+            background-color: rgba(166, 109, 3, 0.03);
+        }
+
+        .task-name {
+            font-weight: 500;
+            color: var(--dark-bg);
+            font-size: 1.05rem;
+        }
+
+        .subject {
+            font-weight: 400;
+            color: var(--accent);
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .not-started {
+            background-color: rgba(89, 43, 2, 0.1);
+            color: var(--primary-darker);
+            border: 1px solid rgba(89, 43, 2, 0.2);
+        }
+
+        .in-progress {
+            background-color: rgba(166, 109, 3, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(166, 109, 3, 0.2);
+        }
+
+        .completed {
+            background-color: rgba(140, 92, 81, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(140, 92, 81, 0.2);
+        }
+
+        .priority-high {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-darker);
+            border-radius: 50%;
+            margin-right: 12px;
+        }
+
+        .priority-medium {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            margin-right: 12px;
+        }
+
+        .priority-low {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            margin-right: 12px;
+        }
+
+        .edit-input, .edit-select {
+            padding: 8px 12px;
+            border: 1px solid rgba(140, 92, 81, 0.3);
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            width: 90%;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .edit-select {
+            padding: 8px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            margin: 0 8px;
+            padding: 5px;
+            transition: all 0.2s ease;
+            color: var(--accent);
+            opacity: 0.7;
+        }
+
+        .edit-btn:hover {
+            color: var(--primary);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .delete-btn:hover {
+            color: var(--primary-darker);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .task-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .task-table th, .task-table td {
+                padding: 14px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tareas Pendientes</h1>
+        
+        <table class="task-table">
+            <thead>
+                <tr>
+                    <th>Tarea</th>
+                    <th>Materia</th>
+                    <th>Estado</th>
+                    <th>Fecha</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Ejemplo de tarea 1 -->
+                <tr>
+                    <td>
+                        <span class="priority-high"></span>
+                        <span class="task-name">Realizar presentación</span>
+                    </td>
+                    <td class="subject">Comunicación</td>
+                    <td>
+                        <span class="status in-progress">En curso</span>
+                    </td>
+                    <td>15/05/24</td>
+                    <td>
+                        <button class="action-btn edit-btn">✏️</button>
+                        <button class="action-btn delete-btn">🗑️</button>
+                    </td>
+                </tr>
+                
+                <!-- Ejemplo de tarea 2 -->
+                <tr>
+                    <td>
+                        <span class="priority-medium"></span>
+                        <span class="task-name">Resolver problemas de matemáticas</span>
+                    </td>
+                    <td class="subject">Matemáticas</td>
+                    <td>
+                        <span class="status not-started">Pendiente</span>
+                    </td>
+                    <td>18/05/24</td>
+                    <td>
+                        <button class="action-btn edit-btn">✏️</button>
+                        <button class="action-btn delete-btn">🗑️</button>
+                    </td>
+                </tr>
+                
+                <!-- Ejemplo de tarea 3 -->
+                <tr>
+                    <td>
+                        <span class="priority-low"></span>
+                        <span class="task-name">Leer capítulo 5</span>
+                    </td>
+                    <td class="subject">Literatura</td>
+                    <td>
+                        <span class="status completed">Completado</span>
+                    </td>
+                    <td>10/05/24</td>
+                    <td>
+                        <button class="action-btn edit-btn">✏️</button>
+                        <button class="action-btn delete-btn">🗑️</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <button class="boton-mas">+</button>
+    </div>
+</body>
+</html>

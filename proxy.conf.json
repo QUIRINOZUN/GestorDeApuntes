@@ -1,0 +1,7 @@
+{
+  "/quirinotesphp/get_courses.php": {
+    "target": "http://localhost",
+    "secure": false,
+    "changeOrigin": true
+  }
+}

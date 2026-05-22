@@ -1,0 +1,38 @@
+<div class="profile-container">
+  <h2>Perfil de Usuario</h2>
+  <div class="profile-info">
+    <div class="profile-row">
+      <span class="profile-label">Usuario:</span>
+      <span class="profile-value" *ngIf="!editingUsername">{{ username }}</span>
+      <input *ngIf="editingUsername" type="text" [(ngModel)]="tempUsername" class="profile-input" />
+      <button *ngIf="!editingUsername" (click)="editUsername()">Editar</button>
+      <button *ngIf="editingUsername" (click)="saveUsername()">Guardar</button>
+      <button *ngIf="editingUsername" (click)="cancelUsername()">Cancelar</button>
+    </div>
+    <div class="profile-row">
+      <span class="profile-label">Correo electrónico:</span>
+      <span class="profile-value" *ngIf="!editingEmail">{{ email }}</span>
+      <input *ngIf="editingEmail" type="email" [(ngModel)]="tempEmail" class="profile-input" />
+      <button *ngIf="!editingEmail" (click)="editEmail()">Editar</button>
+      <button *ngIf="editingEmail" (click)="saveEmail()">Guardar</button>
+      <button *ngIf="editingEmail" (click)="cancelEmail()">Cancelar</button>
+    </div>
+  </div>
+  <div class="profile-actions">
+    <button (click)="openChangePassword()">Cambiar contraseña</button>
+    <button (click)="logout()">Cerrar sesión</button>
+  </div>
+  <div class="change-password-modal" *ngIf="showChangePassword">
+    <div class="change-password-form">
+      <h3>Cambiar contraseña</h3>
+      <input type="password" [(ngModel)]="currentPassword" placeholder="Contraseña actual" />
+      <input type="password" [(ngModel)]="newPassword" placeholder="Nueva contraseña" />
+      <input type="password" [(ngModel)]="confirmPassword" placeholder="Confirmar nueva contraseña" />
+      <div class="password-message" *ngIf="passwordMessage">{{ passwordMessage }}</div>
+      <div class="change-password-actions">
+        <button (click)="changePassword()">Guardar</button>
+        <button (click)="closeChangePassword()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>

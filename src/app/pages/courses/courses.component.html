@@ -1,0 +1,28 @@
+<div class="courses-container">
+  <h1>Mis Cursos</h1>
+  <div class="divider"></div>
+  <ul class="course-list">
+    <li class="course-item" *ngFor="let course of courses; let i = index">
+      <!-- <div class="course-image">{{ course.code }}</div> -->
+      <div class="course-content">
+        <span class="course-title"><strong>Nombre:</strong> {{ course.name }}</span>
+        <span class="course-instructor"><strong>Instructor:</strong> {{ course.instructor }}</span>
+        <button class="go-button" (click)="goToCourseDetails(i)">Acceder al curso</button>
+      </div>
+    </li>
+    <li class="course-item new-course" *ngIf="showNewCourseForm">
+      <div class="course-content">
+        <input type="text" placeholder="Nombre del curso" class="course-input" [(ngModel)]="newCourse.name">
+        <input type="text" placeholder="Instructor asignado" class="course-input" [(ngModel)]="newCourse.instructor">
+        <div class="course-actions">
+          <button (click)="createCourse()">Crear</button>
+          <button (click)="cancelNewCourse()">Cancelar</button>
+        </div>
+      </div>
+    </li>
+    <li class="course-item new-course" *ngIf="!showNewCourseForm">
+      <div class="add-button" (click)="showForm()">+</div>
+      <span class="new-page">Nuevo Curso</span>
+    </li>
+  </ul>
+</div>

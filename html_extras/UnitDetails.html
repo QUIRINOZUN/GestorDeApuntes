@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad Académica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #261C23;
+            --primary: #A66D03;
+            --primary-dark: #8C4E03;
+            --primary-darker: #592B02;
+            --accent: #8C5C51;
+            --light: #f8f4f0;
+            --paper: #fff9f5;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light);
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--dark-bg);
+        }
+        
+        .unit-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--paper);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(38, 28, 35, 0.08);
+            overflow: hidden;
+            border: 1px solid rgba(140, 92, 81, 0.1);
+        }
+        
+        /* Encabezado de la unidad */
+        .unit-header {
+            padding: 40px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-darker) 100%);
+            color: white;
+            position: relative;
+        }
+        
+        .unit-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 600;
+            margin: 0 0 15px 0;
+            letter-spacing: 0.5px;
+        }
+        
+        .unit-period {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 16px;
+            opacity: 0.9;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+        }
+        
+        .period-badge {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .back-button {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .back-button:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+            transform: translateX(-3px);
+        }
+        
+        /* Contenedor de notas */
+        .notes-list {
+            padding: 30px 40px;
+        }
+        
+        .notes-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            color: var(--primary-darker);
+            font-weight: 600;
+            margin: 0 0 30px 0;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(140, 92, 81, 0.2);
+            letter-spacing: 0.5px;
+        }
+        
+        /* Tarjeta de nota individual */
+        .note-card {
+            border: 1px solid rgba(140, 92, 81, 0.2);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            background-color: white;
+            box-shadow: 0 3px 10px rgba(38, 28, 35, 0.03);
+            transition: all 0.3s ease;
+        }
+        
+        .note-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(38, 28, 35, 0.1);
+            border-color: rgba(140, 92, 81, 0.3);
+        }
+        
+        .note-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .note-topic {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin: 0;
+            letter-spacing: 0.3px;
+        }
+        
+        .note-date {
+            font-size: 15px;
+            color: var(--accent);
+            font-style: italic;
+        }
+        
+        .note-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .remember-section, .content-section {
+            padding: 15px;
+        }
+        
+        .remember-section {
+            background-color: rgba(248, 244, 240, 0.5);
+            border-radius: 6px;
+            border: 1px dashed rgba(140, 92, 81, 0.2);
+        }
+        
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: var(--primary);
+            font-size: 17px;
+            letter-spacing: 0.5px;
+        }
+        
+        .remember-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .remember-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(140, 92, 81, 0.1);
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .remember-item:last-child {
+            border-bottom: none;
+        }
+        
+        .note-text {
+            line-height: 1.7;
+            white-space: pre-wrap;
+            font-size: 15px;
+        }
+        
+        .note-summary {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed rgba(140, 92, 81, 0.2);
+        }
+        
+        .summary-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            font-size: 17px;
+            letter-spacing: 0.5px;
+        }
+        
+        .summary-title::before {
+            content: "✎";
+            margin-right: 12px;
+            color: var(--primary);
+            font-size: 18px;
+        }
+        
+        .summary-text {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--dark-bg);
+        }
+        
+        .percentage {
+            color: var(--primary);
+            font-weight: 500;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+        }
+        
+        .note-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .note-action-btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .edit-btn {
+            background-color: rgba(166, 109, 3, 0.1);
+            color: var(--primary-dark);
+            border: 1px solid rgba(166, 109, 3, 0.3);
+        }
+        
+        .edit-btn:hover {
+            background-color: rgba(166, 109, 3, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .delete-btn {
+            background-color: rgba(89, 43, 2, 0.1);
+            color: var(--primary-darker);
+            border: 1px solid rgba(89, 43, 2, 0.2);
+        }
+        
+        .delete-btn:hover {
+            background-color: rgba(89, 43, 2, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .add-note-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: rgba(140, 92, 81, 0.05);
+            border: 1px dashed rgba(140, 92, 81, 0.3);
+            color: var(--primary-dark);
+            font-weight: 500;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+        
+        .add-note-btn:hover {
+            background-color: rgba(140, 92, 81, 0.1);
+            border-style: solid;
+            transform: translateY(-2px);
+        }
+        
+        .add-note-btn::before {
+            content: "+";
+            margin-right: 12px;
+            font-size: 20px;
+            vertical-align: middle;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .unit-header {
+                padding: 30px 25px;
+                text-align: center;
+            }
+            
+            .unit-title {
+                font-size: 26px;
+            }
+            
+            .back-button {
+                position: static;
+                margin: 20px auto 0;
+                width: fit-content;
+            }
+            
+            .note-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .notes-list {
+                padding: 25px;
+            }
+            
+            .note-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="unit-container">
+        <!-- Encabezado de la unidad -->
+        <div class="unit-header">
+            <h1 class="unit-title">Unidad II: Conceptos Avanzados</h1>
+            <div class="unit-period">
+                <span>Periodo: 15 Agosto - 30 Septiembre 2024</span>
+                <span class="period-badge">En progreso</span>
+            </div>
+            <button class="back-button">
+                <span>←</span>
+                <span>Volver a la materia</span>
+            </button>
+        </div>
+        
+        <!-- Listado de notas -->
+        <div class="notes-list">
+            <h2 class="notes-title">Apuntes Académicos</h2>
+            
+            <!-- Nota 1 -->
+            <div class="note-card">
+                <div class="note-header">
+                    <h3 class="note-topic">Introducción a los Conceptos Avanzados</h3>
+                    <span class="note-date">20 de Agosto de 2024</span>
+                </div>
+                
+                <div class="note-content">
+                    <div class="remember-section">
+                        <div class="section-title">Recordatorios</div>
+                        <ul class="remember-list">
+                            <li class="remember-item">Criterios de evaluación</li>
+                            <li class="remember-item">Habilidades <span class="percentage">→ 50%</span></li>
+                            <li class="remember-item">Evaluación <span class="percentage">→ 30%</span></li>
+                            <li class="remember-item">Actitudes <span class="percentage">→ 20%</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <div class="note-text">
+Los conceptos avanzados se basan en los fundamentos aprendidos en la unidad anterior.
+Debemos considerar:
+- La aplicación práctica de los conceptos
+- Los casos de uso más comunes
+- Las limitaciones de cada enfoque
+
+El profesor enfatizó en la importancia de comprender bien estos conceptos antes de pasar a la implementación.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="note-summary">
+                    <div class="summary-title">SÍNTESIS</div>
+                    <div class="summary-text">
+Esta sesión introdujo los conceptos básicos que se desarrollarán durante la unidad. Es fundamental repasar los ejemplos antes de la próxima clase.
+                    </div>
+                </div>
+                
+                <div class="note-actions">
+                    <button class="note-action-btn edit-btn">
+                        <span>✏️</span>
+                        <span>Editar</span>
+                    </button>
+                    <button class="note-action-btn delete-btn">
+                        <span>🗑️</span>
+                        <span>Eliminar</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Nota 2 -->
+            <div class="note-card">
+                <div class="note-header">
+                    <h3 class="note-topic">Aplicaciones Prácticas</h3>
+                    <span class="note-date">25 de Agosto de 2024</span>
+                </div>
+                
+                <div class="note-content">
+                    <div class="remember-section">
+                        <div class="section-title">Tareas Pendientes</div>
+                        <ul class="remember-list">
+                            <li class="remember-item">Entrega proyecto: 10 Sep</li>
+                            <li class="remember-item">Presentación: 15 Sep</li>
+                            <li class="remember-item">Material adicional en LMS</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <div class="note-text">
+Hoy vimos aplicaciones prácticas de los conceptos teóricos:
+
+1. Caso de estudio 1: Implementación en sistema real
+   - Ventajas
+   - Desventajas
+   - Resultados obtenidos
+
+2. Caso de estudio 2: Comparativa de enfoques
+   - Tiempos de ejecución
+   - Complejidad de implementación
+   - Mantenibilidad
+
+Para la próxima clase traer ideas para el proyecto final.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="note-summary">
+                    <div class="summary-title">CONCLUSIONES</div>
+                    <div class="summary-text">
+Los casos de estudio mostraron la importancia de seleccionar el enfoque adecuado para cada situación. El proyecto debe reflejar esta comprensión.
+                    </div>
+                </div>
+                
+                <div class="note-actions">
+                    <button class="note-action-btn edit-btn">
+                        <span>✏️</span>
+                        <span>Editar</span>
+                    </button>
+                    <button class="note-action-btn delete-btn">
+                        <span>🗑️</span>
+                        <span>Eliminar</span>
+                    </button>
+                </div>
+            </div>
+            
+            <button class="add-note-btn">Agregar nuevo apunte</button> 
+        </div>
+    </div>
+</body>
+</html>
